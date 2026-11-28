@@ -1,13 +1,11 @@
-/* ---------- Background streams (FlowLines.tsx) */
-.flow {
+/* ---------- Background motes (Motes.tsx) */
+.motes {
 	position: fixed;
 	inset: 0;
 	width: 100%;
 	height: 100%;
 	z-index: -1;
 	pointer-events: none;
-	/* Soft edges: the streams fade in from the sides and out toward the bottom. */
-	mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 /* ---------- Hero layout */
@@ -16,7 +14,7 @@
 	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
 	align-items: center;
 	gap: var(--s-7);
-	min-height: min(560px, calc(100dvh - 180px));
+	min-height: min(calc(560 * var(--u)), calc(100dvh - calc(180 * var(--u))));
 }
 
 @media (max-width: 860px) {
@@ -39,11 +37,11 @@
 	align-items: center;
 	gap: var(--s-2);
 	width: fit-content;
-	padding: 4px 12px 4px 10px;
+	padding: calc(4 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u)) calc(10 * var(--u));
 	border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
 	border-radius: var(--radius-pill);
 	background: color-mix(in srgb, var(--accent-ink) 60%, transparent);
-	backdrop-filter: blur(6px);
+	backdrop-filter: blur(calc(6 * var(--u)));
 	font-family: var(--font-mono);
 	font-size: var(--fs-xs);
 	letter-spacing: 0.02em;
@@ -52,8 +50,8 @@
 
 .kickerDot {
 	position: relative;
-	width: 6px;
-	height: 6px;
+	width: calc(6 * var(--u));
+	height: calc(6 * var(--u));
 	border-radius: 50%;
 	background: var(--accent);
 }
@@ -61,7 +59,7 @@
 .kickerDot::after {
 	content: "";
 	position: absolute;
-	inset: -4px;
+	inset: calc(-4 * var(--u));
 	border-radius: 50%;
 	border: 1px solid var(--accent);
 	animation: ping 2.4s var(--ease) infinite;
@@ -79,7 +77,7 @@
 }
 
 .title {
-	font-size: clamp(34px, 5.6vw, 60px);
+	font-size: clamp(calc(34 * var(--u)), 5.6vw, calc(60 * var(--u)));
 	line-height: 1.02;
 	letter-spacing: -0.045em;
 	font-weight: 650;
@@ -114,9 +112,9 @@
 }
 
 .lead {
-	max-width: 520px;
+	max-width: calc(520 * var(--u));
 	color: var(--text-muted);
-	font-size: 17px;
+	font-size: calc(17 * var(--u));
 	line-height: 1.6;
 }
 
@@ -132,7 +130,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: var(--s-2);
-	min-height: 44px;
+	min-height: calc(44 * var(--u));
 	padding: 0 var(--s-5);
 	border-radius: var(--radius-pill);
 	font-weight: 600;
@@ -153,7 +151,7 @@
 .primary:hover {
 	color: var(--accent-ink);
 	background: var(--accent-soft);
-	box-shadow: 0 0 32px -6px color-mix(in srgb, var(--accent) 75%, transparent);
+	box-shadow: 0 0 calc(32 * var(--u)) calc(-6 * var(--u)) color-mix(in srgb, var(--accent) 75%, transparent);
 	transform: translateY(-1px);
 }
 
@@ -163,13 +161,13 @@
 }
 
 .primary:hover .down {
-	transform: rotate(90deg) translateX(2px);
+	transform: rotate(90deg) translateX(calc(2 * var(--u)));
 }
 
 .secondary {
 	border: 1px solid var(--border-strong);
 	background: color-mix(in srgb, var(--surface) 70%, transparent);
-	backdrop-filter: blur(6px);
+	backdrop-filter: blur(calc(6 * var(--u)));
 	color: var(--text);
 }
 
@@ -194,7 +192,7 @@
 .facts strong {
 	color: var(--text);
 	font-weight: 600;
-	margin-right: 4px;
+	margin-right: calc(4 * var(--u));
 }
 
 /* ---------- Live panel */
@@ -206,9 +204,9 @@
 .panelGlow {
 	position: absolute;
 	inset: 8% 6%;
-	border-radius: 40px;
+	border-radius: calc(40 * var(--u));
 	background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
-	filter: blur(40px);
+	filter: blur(calc(40 * var(--u)));
 	animation: breathe 6s ease-in-out infinite;
 	pointer-events: none;
 }
@@ -223,11 +221,11 @@
 .panel {
 	position: relative;
 	border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border-strong));
-	border-radius: 16px;
+	border-radius: calc(16 * var(--u));
 	background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, transparent), var(--bg) 140%);
 	box-shadow:
 		0 1px 0 0 color-mix(in srgb, var(--text) 6%, transparent) inset,
-		0 30px 80px -30px #000c;
+		0 calc(30 * var(--u)) calc(80 * var(--u)) calc(-30 * var(--u)) #000c;
 	overflow: hidden;
 }
 
@@ -235,7 +233,7 @@
 	display: flex;
 	align-items: center;
 	gap: var(--s-3);
-	padding: 10px var(--s-4);
+	padding: calc(10 * var(--u)) var(--s-4);
 	border-bottom: 1px solid var(--border);
 	font-family: var(--font-mono);
 	font-size: var(--fs-xs);
@@ -244,12 +242,12 @@
 
 .lights {
 	display: inline-flex;
-	gap: 6px;
+	gap: calc(6 * var(--u));
 }
 
 .lights i {
-	width: 9px;
-	height: 9px;
+	width: calc(9 * var(--u));
+	height: calc(9 * var(--u));
 	border-radius: 50%;
 	background: var(--border-strong);
 }
@@ -261,13 +259,13 @@
 .live {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
+	gap: calc(6 * var(--u));
 	color: var(--accent-soft);
 }
 
 .liveDot {
-	width: 6px;
-	height: 6px;
+	width: calc(6 * var(--u));
+	height: calc(6 * var(--u));
 	border-radius: 50%;
 	background: var(--accent);
 	animation: blink 1.6s ease-in-out infinite;
@@ -293,7 +291,7 @@
 .scene {
 	display: grid;
 	gap: var(--s-4);
-	min-height: 232px;
+	min-height: calc(232 * var(--u));
 }
 
 .sceneLabel {
@@ -305,7 +303,7 @@
 
 .flowRow {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr) calc(56 * var(--u)) minmax(0, 1fr);
 	align-items: center;
 	gap: var(--s-2);
 }
@@ -327,14 +325,14 @@
 	min-width: 0;
 	padding: var(--s-2);
 	border: 1px solid var(--border-strong);
-	border-radius: 10px;
+	border-radius: calc(10 * var(--u));
 	background: var(--bg);
 	animation: slideIn 450ms var(--ease) both;
 }
 
 .chipOut {
 	border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-	box-shadow: 0 0 24px -10px var(--accent);
+	box-shadow: 0 0 calc(24 * var(--u)) calc(-10 * var(--u)) var(--accent);
 }
 
 .out {
@@ -344,12 +342,12 @@
 
 .badge {
 	flex: none;
-	padding: 2px 6px;
-	border-radius: 6px;
+	padding: calc(2 * var(--u)) calc(6 * var(--u));
+	border-radius: calc(6 * var(--u));
 	background: var(--accent-ink);
 	color: var(--accent);
 	font-family: var(--font-mono);
-	font-size: 11px;
+	font-size: calc(11 * var(--u));
 	font-weight: 600;
 }
 
@@ -372,13 +370,13 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	font-family: var(--font-mono);
-	font-size: 11px;
+	font-size: calc(11 * var(--u));
 	color: var(--text-muted);
 }
 
 .pipe {
 	display: grid;
-	gap: 6px;
+	gap: calc(6 * var(--u));
 	justify-items: center;
 	min-width: 0;
 }
@@ -386,8 +384,8 @@
 .pipeTrack {
 	position: relative;
 	width: 100%;
-	height: 3px;
-	border-radius: 2px;
+	height: calc(3 * var(--u));
+	border-radius: calc(2 * var(--u));
 	background: var(--border);
 	overflow: hidden;
 }
@@ -445,10 +443,10 @@
 /* A small spinner while the job runs; it settles once the output is ready. */
 .engineSpin {
 	flex: none;
-	width: 10px;
-	height: 10px;
+	width: calc(10 * var(--u));
+	height: calc(10 * var(--u));
 	border-radius: 50%;
-	border: 1.5px solid color-mix(in srgb, var(--accent) 30%, transparent);
+	border: calc(1.5 * var(--u)) solid color-mix(in srgb, var(--accent) 30%, transparent);
 	border-top-color: var(--accent);
 	animation:
 		spin 700ms linear 2,
@@ -471,12 +469,12 @@
 
 .lines {
 	display: grid;
-	gap: 6px;
+	gap: calc(6 * var(--u));
 	margin: 0;
 	padding: var(--s-3);
 	list-style: none;
 	border: 1px solid var(--border);
-	border-radius: 10px;
+	border-radius: calc(10 * var(--u));
 	background: color-mix(in srgb, var(--bg) 70%, transparent);
 	font-size: var(--fs-sm);
 	color: var(--text);
@@ -493,7 +491,7 @@
 
 .mono {
 	font-family: var(--font-mono);
-	font-size: 12px;
+	font-size: calc(12 * var(--u));
 }
 
 .ts {
@@ -526,17 +524,17 @@
 
 .dots {
 	display: flex;
-	gap: 6px;
+	gap: calc(6 * var(--u));
 	padding: 0 var(--s-5) var(--s-4);
 }
 
 .dot {
 	position: relative;
-	width: 18px;
-	height: 6px;
+	width: calc(18 * var(--u));
+	height: calc(6 * var(--u));
 	padding: 0;
 	border: 0;
-	border-radius: 3px;
+	border-radius: calc(3 * var(--u));
 	background: var(--border-strong);
 	cursor: pointer;
 	overflow: hidden;
@@ -549,11 +547,11 @@
 .dot::before {
 	content: "";
 	position: absolute;
-	inset: -10px -3px;
+	inset: calc(-10 * var(--u)) calc(-3 * var(--u));
 }
 
 .dotOn {
-	width: 36px;
+	width: calc(36 * var(--u));
 	background: color-mix(in srgb, var(--accent) 35%, var(--border-strong));
 }
 
@@ -575,7 +573,7 @@
 @keyframes rise {
 	from {
 		opacity: 0;
-		transform: translateY(14px);
+		transform: translateY(calc(14 * var(--u)));
 	}
 }
 
@@ -588,7 +586,7 @@
 @keyframes slideIn {
 	from {
 		opacity: 0;
-		transform: translateX(-10px);
+		transform: translateX(calc(-10 * var(--u)));
 	}
 }
 

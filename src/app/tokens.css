@@ -23,32 +23,40 @@
 	--info: #0498ec;
 	--danger: #ff6f44;
 
+	/*
+	 * The page's unit. 1px up to a 1440px-wide window (phones, laptops: unchanged); wider, the
+	 * whole design grows with the window, like browser zoom would (about 1.33× at 1920px, 1.78×
+	 * at 2560px, capped at 1.8×). Unlike zoom it keeps real CSS pixels, so canvases stay sharp and
+	 * pointer math is untouched. Sizes below are multiples of it; so are the shared UI kit's.
+	 */
+	--u: clamp(1px, 100vw / 1440, 1.8px);
+
 	/* Type */
 	--font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-	--fs-xs: 12px;
-	--fs-sm: 13px;
-	--fs-md: 15px;
-	--fs-lg: 20px;
-	--fs-xl: 32px;
+	--fs-xs: calc(12 * var(--u));
+	--fs-sm: calc(13 * var(--u));
+	--fs-md: calc(15 * var(--u));
+	--fs-lg: calc(20 * var(--u));
+	--fs-xl: calc(32 * var(--u));
 
-	/* Space (4px grid) */
-	--s-1: 4px;
-	--s-2: 8px;
-	--s-3: 12px;
-	--s-4: 16px;
-	--s-5: 24px;
-	--s-6: 32px;
-	--s-7: 48px;
-	--s-8: 64px;
+	/* Space (a 4-unit grid) */
+	--s-1: calc(4 * var(--u));
+	--s-2: calc(8 * var(--u));
+	--s-3: calc(12 * var(--u));
+	--s-4: calc(16 * var(--u));
+	--s-5: calc(24 * var(--u));
+	--s-6: calc(32 * var(--u));
+	--s-7: calc(48 * var(--u));
+	--s-8: calc(64 * var(--u));
 
 	/* Shape and motion */
-	--radius-sm: 8px;
-	--radius: 12px;
+	--radius-sm: calc(8 * var(--u));
+	--radius: calc(12 * var(--u));
 	--radius-pill: 999px;
 	--ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 	--dur: 150ms;
 	--glow: 0 0 0 1px var(--accent), 0 0 24px -4px color-mix(in srgb, var(--accent) 55%, transparent);
 
-	--content: 960px;
+	--content: calc(960 * var(--u));
 }

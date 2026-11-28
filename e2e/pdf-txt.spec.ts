@@ -91,7 +91,9 @@ test.describe("PDF → TXT", () => {
 		const page = await (await browser.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
 		await page.goto("/pdf-txt");
 		const idle = await page.locator("main").boundingBox();
-		expect(idle?.width).toBe(960);
+		// The design grows above 1440px (tokens.css, --u): the 960 column is 960 units.
+		const u = Math.min(1.8, Math.max(1, 1600 / 1440));
+		expect(idle?.width).toBeCloseTo(960 * u, 0);
 		await open(page);
 		await expect(text(page)).toHaveValue(/^Lantern Weather/);
 		const left = async (loc: ReturnType<Page["locator"]>) => Math.round((await loc.first().boundingBox())?.x ?? -1);

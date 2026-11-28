@@ -24,7 +24,7 @@ Small, fast tools that run entirely in the browser. No uploads, no accounts, no 
 | OCR | `tesseract.js` (WASM) in its own Web Worker, English `best_int` model | Loaded only when OCR is asked for; every file is served from `/assets/`, no CDN |
 | Worker calls | Comlink | Function calls instead of postMessage plumbing |
 | Zip | own writer (`zip.ts`) and reader (`src/lib/zipReader.ts`) | Correct EPUB `mimetype` entry, ZIP64, random access; native `DecompressionStream` for reading |
-| Styling | CSS Modules + `tokens.css` | Zero runtime |
+| Styling | CSS Modules + `tokens.css` | Zero runtime. Sizes are multiples of `--u`, 1px up to a 1440px window and growing with wider ones (up to 1.8×), so the design scales on large monitors the way browser zoom would, while canvases stay sharp; new CSS should use the tokens or `calc(n * var(--u))` |
 | Shared room | One Vercel Function (`api/rooms.ts`) + Upstash Redis, polled | Vercel Functions can't hold WebSockets open; a room is tiny state, so polling a key-value store is enough |
 | File Transfer | WebRTC data channels, several peer connections per pair; one Vercel Function (`api/file-transfer.ts`) + the same Redis for presence and the first handshake | No relay and no file bytes on a server; striping beats the per-connection limit on long links |
 | Transcription | `@huggingface/transformers` (Whisper on onnxruntime-web: WebGPU, or multithreaded WASM) + `mediabunny` (demuxing, WebCodecs decoding) in a Web Worker | Whisper large-v3-turbo runs on a mid-range GPU at ~11× real time; Mediabunny reads video in ranges, no ffmpeg.wasm |

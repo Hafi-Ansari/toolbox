@@ -6,7 +6,7 @@
 .intro {
 	display: grid;
 	gap: var(--s-3);
-	max-width: 640px;
+	max-width: calc(640 * var(--u));
 }
 
 .intro h1 {
@@ -68,18 +68,18 @@
 }
 
 .field select {
-	min-height: 40px;
+	min-height: calc(40 * var(--u));
 	padding: 0 var(--s-3);
 	border: 1px solid var(--border-strong);
 	border-radius: var(--radius-sm);
 	background: var(--bg);
 	color: var(--text);
-	font-size: 16px; /* no zoom on iOS focus */
+	font-size: calc(16 * var(--u)); /* no zoom on iOS focus */
 }
 
 .hint {
 	flex-basis: 100%;
-	max-width: 680px;
+	max-width: calc(680 * var(--u));
 	font-size: var(--fs-sm);
 	color: var(--text-muted);
 }
@@ -130,13 +130,13 @@
 .find {
 	flex: 1;
 	min-width: 0;
-	min-height: 40px;
+	min-height: calc(40 * var(--u));
 	padding: 0 var(--s-3);
 	border: 1px solid var(--border-strong);
 	border-radius: var(--radius-sm);
 	background: var(--bg);
 	color: var(--text);
-	font-size: 16px;
+	font-size: calc(16 * var(--u));
 }
 
 .matches {
@@ -149,7 +149,7 @@
 	list-style: none;
 	margin: 0;
 	padding: var(--s-1);
-	max-height: min(70vh, 720px);
+	max-height: min(70vh, calc(720 * var(--u)));
 	overflow-y: auto;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-sm);
@@ -161,7 +161,7 @@
 	width: 100%;
 	padding: var(--s-1) var(--s-2);
 	border: 0;
-	border-radius: 6px;
+	border-radius: calc(6 * var(--u));
 	background: transparent;
 	color: var(--text);
 	font: inherit;
@@ -188,7 +188,7 @@
 .line mark {
 	background: color-mix(in srgb, var(--accent) 35%, transparent);
 	color: var(--text);
-	border-radius: 2px;
+	border-radius: calc(2 * var(--u));
 }
 
 .gap {

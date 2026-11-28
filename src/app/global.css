@@ -72,6 +72,12 @@ select {
 	background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/* Icons (src/lib/Icon.tsx) scale with the page unit; :where() keeps this easy to override. */
+:where(svg.icon) {
+	width: calc(var(--icon-size) * var(--u));
+	height: calc(var(--icon-size) * var(--u));
+}
+
 .visually-hidden {
 	position: absolute;
 	width: 1px;

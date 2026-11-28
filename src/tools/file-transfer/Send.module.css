@@ -6,7 +6,7 @@
 .intro {
 	display: grid;
 	gap: var(--s-3);
-	max-width: 640px;
+	max-width: calc(640 * var(--u));
 }
 
 .intro h1 {
@@ -43,7 +43,7 @@
 .smallPrint {
 	color: var(--text-muted);
 	font-size: var(--fs-xs);
-	max-width: 640px;
+	max-width: calc(640 * var(--u));
 }
 
 .actions {

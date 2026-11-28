@@ -6,7 +6,7 @@
 .intro {
 	display: grid;
 	gap: var(--s-3);
-	max-width: 640px;
+	max-width: calc(640 * var(--u));
 }
 
 .intro h1 {
@@ -62,7 +62,7 @@
 	flex-basis: 100%;
 	font-size: var(--fs-sm);
 	color: var(--text-muted);
-	max-width: 620px;
+	max-width: calc(620 * var(--u));
 }
 
 /* ---------- Text beside page */

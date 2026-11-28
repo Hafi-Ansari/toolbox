@@ -24,7 +24,7 @@
 	display: grid;
 	gap: var(--s-1);
 	min-width: 0;
-	max-width: 640px;
+	max-width: calc(640 * var(--u));
 }
 
 .title {

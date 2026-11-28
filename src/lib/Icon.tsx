@@ -1,4 +1,7 @@
 // Tiny inline icon set (24px grid, stroke-based). Add paths here as tools need them.
+// Sizes scale with the page on large screens (global.css: svg.icon, tokens.css: --u).
+import type { CSSProperties } from "react";
+
 const PATHS = {
 	arrow: "M5 12h14M13 6l6 6-6 6",
 	back: "M19 12H5M11 18l-6-6 6-6",
@@ -37,7 +40,8 @@ export function Icon({ name, size = 20, className }: { name: IconName; size?: nu
 			strokeLinecap="round"
 			strokeLinejoin="round"
 			aria-hidden="true"
-			className={className}
+			className={className ? `icon ${className}` : "icon"}
+			style={{ "--icon-size": size } as CSSProperties}
 		>
 			<path d={PATHS[name]} />
 		</svg>

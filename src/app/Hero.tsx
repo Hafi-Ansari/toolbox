@@ -1,13 +1,13 @@
 // The home page's hero: what Toolbox is, in one line, beside a live panel that shows real jobs
 // running (a lecture becoming timestamped lines, an iPhone photo becoming a JPEG…), each naming
 // the engine that does it on this device. The panel opens the tool it shows.
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Icon } from "../lib/Icon.tsx";
 import { type ToolMeta, tools } from "../tools/registry.ts";
 import { SOURCE_URL } from "./config.ts";
-import { FlowLines } from "./FlowLines.tsx";
 import s from "./Hero.module.css";
+import { Motes } from "./Motes.tsx";
 
 interface Scene {
 	tool: string;
@@ -93,7 +93,7 @@ function ToolAnchor({
 	);
 }
 
-function LivePanel({ panelRef }: { panelRef: React.RefObject<HTMLDivElement | null> }) {
+function LivePanel() {
 	const scenes = SCENES.filter((sc) => tools.some((t) => t.id === sc.tool));
 	const [index, setIndex] = useState(0);
 	const [paused, setPaused] = useState(false);
@@ -118,7 +118,7 @@ function LivePanel({ panelRef }: { panelRef: React.RefObject<HTMLDivElement | nu
 			onBlur={() => setPaused(false)}
 		>
 			<div className={s.panelGlow} aria-hidden="true" />
-			<div className={s.panel} ref={panelRef}>
+			<div className={s.panel}>
 				<div className={s.titleBar}>
 					<span className={s.lights} aria-hidden="true">
 						<i />
@@ -207,10 +207,9 @@ function FileChip({ badge, name, meta, accent }: { badge: string; name: string; 
 }
 
 export function Hero() {
-	const panelRef = useRef<HTMLDivElement>(null);
 	return (
 		<section className={s.hero}>
-			<FlowLines focus={panelRef} />
+			<Motes />
 			<div className={s.copy}>
 				<p className={s.kicker}>
 					<span className={s.kickerDot} aria-hidden="true" />
@@ -243,7 +242,7 @@ export function Hero() {
 					</li>
 				</ul>
 			</div>
-			<LivePanel panelRef={panelRef} />
+			<LivePanel />
 		</section>
 	);
 }

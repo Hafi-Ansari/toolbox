@@ -13,14 +13,20 @@
 
 /* A tool can ask for a wide page while a file is open: header, "All tools", title, workspace
    and footer then share one wide column instead of the content column. data-wide-page="" is up
-   to 1920px (PDF → TXT); "medium" is up to 1340px (PDF editor). Never narrower than usual. */
+   to calc(1920 * var(--u)) (PDF → TXT); "medium" is up to calc(1340 * var(--u)) (PDF editor). Never narrower than usual. */
 @media (min-width: 861px) {
 	.shell:has([data-wide-page]) {
-		max-width: max(calc(var(--content) + 2 * var(--s-4)), calc(min(1920px, 100vw - 64px) + 2 * var(--s-4)));
+		max-width: max(
+			calc(var(--content) + 2 * var(--s-4)),
+			calc(min(calc(1920 * var(--u)), 100vw - calc(64 * var(--u))) + 2 * var(--s-4))
+		);
 	}
 
 	.shell:has([data-wide-page="medium"]) {
-		max-width: max(calc(var(--content) + 2 * var(--s-4)), calc(min(1340px, 100vw - 64px) + 2 * var(--s-4)));
+		max-width: max(
+			calc(var(--content) + 2 * var(--s-4)),
+			calc(min(calc(1340 * var(--u)), 100vw - calc(64 * var(--u))) + 2 * var(--s-4))
+		);
 	}
 }
 
@@ -50,6 +56,11 @@
 }
 
 /* The logo's squares drop into place on load; on hover the lit squares trade corners. */
+.logo {
+	width: calc(22 * var(--u));
+	height: calc(22 * var(--u));
+}
+
 .logo rect {
 	transform-box: fill-box;
 	transform-origin: center;
@@ -77,7 +88,7 @@
 }
 
 .brand:hover .logo rect:nth-child(1) {
-	transform: translate(14px, 14px);
+	transform: translate(14px, 14px); /* SVG user units, not page pixels */
 }
 
 .brand:hover .logo rect:nth-child(4) {
@@ -93,8 +104,8 @@
 .navLink {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	padding: 4px 10px;
+	gap: calc(6 * var(--u));
+	padding: calc(4 * var(--u)) calc(10 * var(--u));
 	border-radius: var(--radius-pill);
 	font-family: var(--font-mono);
 	font-size: var(--fs-xs);
@@ -111,7 +122,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: var(--s-2);
-	padding: 4px 10px;
+	padding: calc(4 * var(--u)) calc(10 * var(--u));
 	border: 1px solid var(--border);
 	border-radius: var(--radius-pill);
 	background: color-mix(in srgb, var(--surface) 80%, transparent);
@@ -121,17 +132,17 @@
 }
 
 .dot {
-	width: 7px;
-	height: 7px;
+	width: calc(7 * var(--u));
+	height: calc(7 * var(--u));
 	border-radius: 50%;
 	background: var(--accent);
-	box-shadow: 0 0 8px var(--accent);
+	box-shadow: 0 0 calc(8 * var(--u)) var(--accent);
 	animation: glowPulse 2.8s ease-in-out infinite;
 }
 
 @keyframes glowPulse {
 	50% {
-		box-shadow: 0 0 2px var(--accent);
+		box-shadow: 0 0 calc(2 * var(--u)) var(--accent);
 		opacity: 0.7;
 	}
 }
@@ -160,7 +171,7 @@
 }
 
 .sectionHead h2 {
-	font-size: 26px;
+	font-size: calc(26 * var(--u));
 	letter-spacing: -0.03em;
 }
 
@@ -176,7 +187,7 @@
 @keyframes cardIn {
 	from {
 		opacity: 0;
-		transform: translateY(16px);
+		transform: translateY(calc(16 * var(--u)));
 	}
 }
 
@@ -185,7 +196,7 @@
 	margin: 0;
 	padding: 0;
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(calc(260 * var(--u)), 1fr));
 	gap: var(--s-4);
 }
 
@@ -210,18 +221,19 @@
 .card:hover {
 	color: var(--text);
 	border-color: var(--accent);
-	transform: translateY(-2px);
-	box-shadow: 0 8px 32px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+	transform: translateY(calc(-2 * var(--u)));
+	box-shadow: 0 calc(8 * var(--u)) calc(32 * var(--u)) calc(-12 * var(--u))
+		color-mix(in srgb, var(--accent) 35%, transparent);
 	/* A soft light that follows the pointer across the card (--mx/--my set in App.tsx). */
 	background-image: radial-gradient(
-		320px circle at var(--mx, 50%) var(--my, 0%),
+		calc(320 * var(--u)) circle at var(--mx, 50%) var(--my, 0%),
 		color-mix(in srgb, var(--accent) 10%, transparent),
 		transparent 65%
 	);
 }
 
 .card:hover .cardIcon {
-	box-shadow: 0 0 20px -4px color-mix(in srgb, var(--accent) 70%, transparent);
+	box-shadow: 0 0 calc(20 * var(--u)) calc(-4 * var(--u)) color-mix(in srgb, var(--accent) 70%, transparent);
 	transform: scale(1.06) rotate(-3deg);
 }
 
@@ -234,7 +246,8 @@
 
 @keyframes opening {
 	to {
-		box-shadow: 0 8px 32px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+		box-shadow: 0 calc(8 * var(--u)) calc(32 * var(--u)) calc(-10 * var(--u))
+			color-mix(in srgb, var(--accent) 55%, transparent);
 	}
 }
 
@@ -247,10 +260,10 @@
 .cardIcon {
 	display: grid;
 	place-items: center;
-	width: 40px;
-	height: 40px;
+	width: calc(40 * var(--u));
+	height: calc(40 * var(--u));
 	margin-bottom: var(--s-2);
-	border-radius: 10px;
+	border-radius: calc(10 * var(--u));
 	background: var(--accent-ink);
 	color: var(--accent);
 	border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
@@ -277,7 +290,7 @@
 }
 
 .tag {
-	padding: 1px 8px;
+	padding: 1px calc(8 * var(--u));
 	border: 1px solid var(--border-strong);
 	border-radius: var(--radius-pill);
 	font-family: var(--font-mono);
@@ -297,7 +310,7 @@
 
 .card:hover .cardArrow {
 	color: var(--accent);
-	transform: translateX(3px);
+	transform: translateX(calc(3 * var(--u)));
 }
 
 /* ---------- Tool page */
@@ -321,7 +334,7 @@
 }
 
 .loading {
-	height: 320px;
+	height: calc(320 * var(--u));
 	border-radius: var(--radius);
 	border: 1px solid var(--border);
 	background: linear-gradient(90deg, var(--surface), var(--surface-2), var(--surface));
