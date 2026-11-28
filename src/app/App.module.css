@@ -137,7 +137,9 @@
 	border-radius: 50%;
 	background: var(--accent);
 	box-shadow: 0 0 calc(8 * var(--u)) var(--accent);
-	animation: glowPulse 2.8s ease-in-out infinite;
+	/* A few pulses as the page opens, then still: an endless animation here, on every page, kept
+	   the browser redrawing every tool page on every screen refresh (0.35 CPU cores, measured). */
+	animation: glowPulse 2.8s ease-in-out 3;
 }
 
 @keyframes glowPulse {

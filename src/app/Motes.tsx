@@ -1,10 +1,12 @@
 // The home page's background: soft green motes of light drifting slowly down the page, at a few
 // depths (nearer ones are larger, brighter and a little faster), each swaying and twinkling on
-// its own. Scrolling nudges them up by depth, so they feel part of the page rather than painted
-// on the window. One fixed canvas behind everything; it stops drawing in a hidden tab and is a
-// still frame for people who prefer reduced motion.
+// its own, drawn on the home page's pacing clock (pace.ts: 30 fps, 15 when idle; browsers slow it
+// to about once a second in a hidden tab). Scrolling nudges them up by depth, so they feel part of
+// the page rather than painted on the window. One fixed canvas behind everything, and a still
+// frame for people who prefer reduced motion.
 import { useEffect, useRef } from "react";
 import s from "./Hero.module.css";
+import { cancelFrame, frame } from "./pace.ts";
 
 interface Mote {
 	x: number;
@@ -116,22 +118,22 @@ export function Motes() {
 			ctx.globalAlpha = 1;
 		}
 
-		let frame = 0;
+		let handle = 0;
 		let last = performance.now();
 		const loop = (now: number) => {
 			const dt = Math.min(0.05, (now - last) / 1000);
 			last = now;
 			draw(now / 1000, dt);
-			frame = requestAnimationFrame(loop);
+			handle = frame(loop);
 		};
 		const onScroll = () => draw(0, 0);
 
 		resize();
 		window.addEventListener("resize", resize);
 		if (still) window.addEventListener("scroll", onScroll, { passive: true });
-		else frame = requestAnimationFrame(loop);
+		else handle = frame(loop);
 		return () => {
-			cancelAnimationFrame(frame);
+			cancelFrame(handle);
 			window.removeEventListener("resize", resize);
 			window.removeEventListener("scroll", onScroll);
 		};

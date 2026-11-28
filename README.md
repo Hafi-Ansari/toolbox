@@ -164,6 +164,8 @@ Code: `src/tools/transcribe/`. It does in the browser what a desktop `ffmpeg` + 
 
 The tool becomes its own lazy chunk and shares the UI kit in `src/lib/ui.tsx`.
 
+Keep pages still when nothing is happening: no endless CSS animation outside the home page. While anything animates, the browser redraws the page on every screen refresh (165 times a second on a 165 Hz monitor); one endlessly pulsing dot in the header kept every tool page at 0.35 CPU cores. The home page's motes and animations are stepped together on one 30 fps clock, 15 when no one has moved for 10 s (`src/app/pace.ts`, after magical-bayou's): 0.17 and 0.09 cores, from 0.81.
+
 Tools that read PDFs share the engine in `src/lib/pdf/`: opening and inspecting documents (`document.ts`), reading each page into positioned lines (`extract.ts`), and layout heuristics such as stripping running heads, rejoining OCR fragments and rebuilding paragraphs (`heuristics.ts`). Output formats stay with their tool; EPUB chapters and XHTML live in `src/tools/epub-pdf/engine/`.
 
 ## Commands

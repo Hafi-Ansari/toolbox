@@ -15,6 +15,7 @@ import { type ToolMeta, tools } from "../tools/registry.ts";
 import s from "./App.module.css";
 import { SOURCE_URL } from "./config.ts";
 import { Hero } from "./Hero.tsx";
+import { startPacing } from "./pace.ts";
 
 /*
  * Tool code loading. Each tool's code is fetched once (one shared promise), and once it has
@@ -109,6 +110,8 @@ function spotlight(e: PointerEvent<HTMLUListElement>) {
 
 function Home() {
 	useTitle("Toolbox · Files, transformed in your browser");
+	// The motes and the hero's endless animations step on one 30 fps clock while home is shown.
+	useEffect(() => startPacing(), []);
 	return (
 		<div className={s.home}>
 			<Hero />
