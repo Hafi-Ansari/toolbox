@@ -213,14 +213,14 @@ export function Hero() {
 			<div className={s.copy}>
 				<p className={s.kicker}>
 					<span className={s.kickerDot} aria-hidden="true" />
-					Open source · runs on your device
+					Open source · runs completely in your browser
 				</p>
 				<h1 className={s.title}>
-					Your files, transformed <span className={s.shine}>right in your browser.</span>
+					Tools right here for your convenience <span className={s.shine}>no bullshit installations.</span>
 				</h1>
 				<p className={s.lead}>
-					Convert ebooks and photos, edit and sign PDFs, transcribe video, and send files to your other devices.
-					WebAssembly and WebGPU do the work on your own machine: no uploads, no accounts, no queue.
+					Convert ebooks and photos, edit and sign PDFs, transcribe video, send files to your other devices, so much more.
+					Your CPU and GPU do the work on your own machine: NO subscription, accounts, queue, everything free of charge.
 				</p>
 				<div className={s.actions}>
 					<a href="#tools" className={s.primary}>
@@ -235,7 +235,7 @@ export function Hero() {
 						<strong>{tools.length}</strong> tools
 					</li>
 					<li>
-						<strong>0</strong> uploads
+						<strong>0</strong> cost
 					</li>
 					<li>
 						<strong>AGPL</strong> open source

@@ -81,7 +81,7 @@ export default function RoomTool() {
 	return (
 		<div className={s.page}>
 			<header className={s.intro}>
-				<h1>Shared room</h1>
+				<h1>Shared Room</h1>
 				<p className={s.lead}>
 					A text box and files every device can see. Make a room, open this page on your other device, tap the room, and
 					paste or add files.

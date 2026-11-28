@@ -34,7 +34,7 @@ export const tools: ToolMeta[] = [
 		id: "epub-reader",
 		path: "/read",
 		title: "EPUB Reader",
-		blurb: "Read ebooks in a calm dark theme. Opens instantly, remembers your place.",
+		blurb: "Read ebooks in any theme, color, font, and look you desire. Can save locally, remembers your place.",
 		icon: "book",
 		tags: ["EPUB", "Reader"],
 		load: () => import("./epub-reader/index.tsx"),
@@ -44,7 +44,7 @@ export const tools: ToolMeta[] = [
 		path: "/pdf-txt",
 		title: "PDF → TXT",
 		blurb:
-			"Turn a book of poems or prose into clean plain text, checked against the printed page. Scanned pages too, with OCR.",
+			"Turn a book of poems or prose into clean plain text, checked against the printed page. Compatible with scanned pages.",
 		icon: "text",
 		tags: ["PDF", "TXT", "Poetry"],
 		load: () => import("./pdf-txt/index.tsx"),
@@ -54,9 +54,9 @@ export const tools: ToolMeta[] = [
 		path: "/unzip",
 		title: "Zip / Unzip",
 		blurb:
-			"Open ZIP, 7z, RAR and other archives, or pack files and folders into a ZIP, 7z or TAR.GZ, with an optional password.",
+			"Open ZIP, 7z, RAR, EPUB and other archives, or pack files and folders into a ZIP, 7z or TAR.GZ, with an optional password.",
 		icon: "archive",
-		tags: ["ZIP", "7z", "RAR"],
+		tags: ["ZIP", "7z", "RAR", "EPUB"],
 		load: () => import("./unzip/index.tsx"),
 	},
 	{
@@ -72,9 +72,9 @@ export const tools: ToolMeta[] = [
 	{
 		id: "room",
 		path: "/room",
-		title: "Shared room",
+		title: "Shared Room",
 		blurb:
-			"A text box and files every device can see. Make a room, open this page on your other device, tap the room, and paste or add files.",
+			"A clipboard and files every device can see. Make a room, open this page on your other device, tap the room, and paste or add files.",
 		icon: "chat",
 		tags: ["Text", "Files", "Sync"],
 		load: () => import("./room/index.tsx"),
