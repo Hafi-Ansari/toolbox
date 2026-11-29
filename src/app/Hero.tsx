@@ -213,14 +213,14 @@ export function Hero() {
 			<div className={s.copy}>
 				<p className={s.kicker}>
 					<span className={s.kickerDot} aria-hidden="true" />
-					Open source · runs completely in your browser
+					Open source · runs completely locally
 				</p>
 				<h1 className={s.title}>
-					Tools right here for your convenience, <span className={s.shine}>no bullshit installations.</span>
+					Tools in your browser for your convenience, <span className={s.shine}>no bullshit installations.</span>
 				</h1>
 				<p className={s.lead}>
 					Convert ebooks and photos, edit and sign PDFs, transcribe video, send files to your other devices, so much more.
-					Your CPU and GPU do the work on your own machine: NO subscriptions, accounts, queue, and everything free of charge.
+					Your CPU and GPU do the work on your own machine: NO subscriptions, accounts, queue ... and everything free of charge.
 				</p>
 				<div className={s.actions}>
 					<a href="#tools" className={s.primary}>

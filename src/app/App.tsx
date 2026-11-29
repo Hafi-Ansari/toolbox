@@ -118,7 +118,7 @@ function Home() {
 			<section className={s.toolsSection} id="tools" aria-labelledby="tools-heading">
 				<div className={s.sectionHead}>
 					<h2 id="tools-heading">The tools</h2>
-					<p>Each opens in a moment. Some tools may require local cache downloads in your browser.</p>
+					<p>Some tools may require local cache downloads in your browser. Everything stays local EXCEPT "Shared Room"!</p>
 				</div>
 				<ul className={s.grid} onPointerMove={spotlight}>
 					{tools.map((t, i) => (

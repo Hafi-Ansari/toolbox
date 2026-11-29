@@ -25,7 +25,7 @@ export const tools: ToolMeta[] = [
 		id: "epub-pdf",
 		path: "/epub-pdf",
 		title: "EPUB ⇄ PDF",
-		blurb: "Convert ebooks to PDF and PDFs to ebooks. Any size, never uploaded.",
+		blurb: "Convert ebooks to PDF and PDFs to ebooks. No size limit.",
 		icon: "swap",
 		tags: ["EPUB", "PDF"],
 		load: () => import("./epub-pdf/index.tsx"),
@@ -64,7 +64,7 @@ export const tools: ToolMeta[] = [
 		path: "/pdf-edit",
 		title: "PDF Editor",
 		blurb:
-			"Sign, fill in forms, and add text, drawings and images. Merge, split, reorder, rotate or delete pages. Never uploaded.",
+			"Sign, fill in forms, and add text, drawings and images. Merge, split, reorder, rotate or delete pages.",
 		icon: "pen",
 		tags: ["PDF", "Sign", "Merge", "Split"],
 		load: () => import("./pdf-edit/index.tsx"),
@@ -84,7 +84,7 @@ export const tools: ToolMeta[] = [
 		path: "/file-transfer",
 		title: "Blazing Fast File Transfer",
 		blurb:
-			"Send photos, videos or whole folders straight to another device, as fast as your networks allow. Nothing is uploaded.",
+			"Send photos, videos or whole folders straight to another device, as fast as your networks allow.",
 		icon: "arrow",
 		tags: ["Files", "P2P"],
 		load: () => import("./file-transfer/index.tsx"),
@@ -94,7 +94,7 @@ export const tools: ToolMeta[] = [
 		path: "/photo",
 		title: "Photo Converter",
 		blurb:
-			"Convert iPhone HEIC photos to JPEG or PNG, and JPEG ⇄ PNG. Colors, orientation and details kept. Never uploaded.",
+			"Convert iPhone HEIC photos to JPEG or PNG, and JPEG ⇄ PNG. Colors, orientation and details kept.",
 		icon: "image",
 		tags: ["HEIC", "JPEG", "PNG"],
 		load: () => import("./photo/index.tsx"),
@@ -104,7 +104,7 @@ export const tools: ToolMeta[] = [
 		path: "/transcribe",
 		title: "Video → Transcript",
 		blurb:
-			"Turn a video or audio file into a timestamped text transcript with Whisper, running on your own device. Never uploaded.",
+			"Turn a video or audio file into a timestamped text transcript with Whisper, running on your own device.",
 		icon: "mic",
 		tags: ["Video", "Audio", "TXT"],
 		isolated: true,
